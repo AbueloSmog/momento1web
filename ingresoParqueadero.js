@@ -21,29 +21,36 @@ const USUARIOS = [
     matricula: "ULT000",
     nombre: "Ana García",
     tipoVehiculo: "Carro",
-    activo: false,
+    activo: true,
   },
+  {
+    matricula: "FFF666",
+    nombre: "Pandequesito Escobar",
+    tipoVehiculo: "Moto Taxi",
+    activo: true,
+  },
+  
 ];
 
 
 function autorizarIngreso() {
-  // 1. Primero se pide el nombre
+  
   const nombre = prompt("Ingrese el nombre del propietario:");
   if (nombre === null || nombre.trim() === "") {
-    alert("Debe ingresar un nombre.");
-    console.log("Ingreso cancelado: no se ingresó nombre.");
+    alert("y la de meter el nombre te la sabes o que?");
+    console.log("no metió el nombre wey");
     return;
   }
 
-  // 2. Luego se pide la matrícula
+  
   const matricula = prompt("Ingrese la matrícula del vehículo:");
   if (matricula === null || matricula.trim() === "") {
-    alert("Debe ingresar una matrícula.");
-    console.log("Ingreso cancelado: no se ingresó matrícula.");
+    alert("Papi la matricula o aqui no entra nadie");
+    console.log("no metió la matricula");
     return;
   }
 
-  // 3. Se busca al usuario por nombre y matrícula (ignorando mayúsculas y espacios)
+  
   const nombreLimpio = nombre.trim().toLowerCase();
   const matriculaLimpia = matricula.trim().toUpperCase();
 
@@ -53,23 +60,22 @@ function autorizarIngreso() {
       u.matricula === matriculaLimpia
   );
 
-  // 4. Si no existe la combinación nombre + matrícula
+ 
   if (!usuario) {
-    alert("Acceso denegado: el usuario no existe o los datos no coinciden.");
-    console.log("Acceso denegado: el usuario no existe o los datos no coinciden.");
+    alert("Acceso denegado: F panita no hay acceso para ti");
+    console.log("Nada, ese no lo tenemos pana pero dicho en la consola");
     return;
   }
 
-  // 5. Si existe pero no está activo
+  
   if (!usuario.activo) {
-    alert("Acceso denegado: el usuario no se encuentra activo.");
+    alert("Acceso denegado: el usuario está muerto desde 1963");
     console.log(
-      `Acceso denegado: ${usuario.nombre} con matrícula ${usuario.matricula} no se encuentra activo.`
+      `Acceso denegado: ${usuario.nombre} con matrícula ${usuario.matricula} no se encuentra activo hace 63 años.`
     );
     return;
   }
 
-  // 6. Todo correcto
   alert("Acceso permitido");
   console.log("Acceso permitido");
   console.log("Nombre:", usuario.nombre);
